@@ -1,0 +1,43 @@
+# AWS CloudWatch Alarm Factory - Configuration Example
+# Copy this file to alarms.yaml and customize
+
+defaults:
+  region: ap-south-1
+  alarm_prefix: "AutoAlarm"
+
+thresholds:
+  critical:
+    cpu: [70, 80, 90]
+    memory: [70, 80, 90]
+    disk_linux_used: 85
+    disk_windows_free: 15
+  standard:
+    cpu: [80, 90]
+    memory: [80, 90]
+    disk_linux_used: 90
+    disk_windows_free: 10
+  basic:
+    cpu: [90]
+    memory: [90]
+    disk_linux_used: 90
+    disk_windows_free: 10
+
+sns_routing:
+  default: "arn:aws:sns:ap-south-1:ACCOUNT_ID:default-alerts"
+  teams:
+    infra: "arn:aws:sns:ap-south-1:ACCOUNT_ID:infra-alerts"
+    sap: "arn:aws:sns:ap-south-1:ACCOUNT_ID:sap-alerts"
+    app: "arn:aws:sns:ap-south-1:ACCOUNT_ID:app-alerts"
+
+# Optional: Manually specify instances instead of auto-discovery
+# instances:
+#   - instance_id: i-1234567890abcdef0
+#     name: PRD-Web-Server-01
+#     os: linux
+#     team: infra
+#     tier: critical
+#   - instance_id: i-0987654321fedcba0
+#     name: PRD-DB-Server-01
+#     os: windows
+#     team: sap
+#     tier: critical
